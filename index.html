@@ -11,7 +11,7 @@
 <title>Joe Goldman</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible+Next:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 /* Layout: a datasheet. A narrow mono label column sits beside wide content; the hero pairs the thesis with a live sketch of the drone's hiding logic. */
 :root {
@@ -25,8 +25,8 @@
   --signal-ink: #ff8f84;
   --hidden: #3fc1a8;
   --video-bg: #1d3a38;
-  --display: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
-  --body: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --display: "Outfit", system-ui, sans-serif;
+  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   color-scheme: dark;
   padding-top: env(safe-area-inset-top, 0px);
@@ -76,7 +76,7 @@ p { margin: 0; }
 .label {
   font-family: var(--mono);
   font-size: 0.75rem;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink-2);
 }
@@ -103,16 +103,14 @@ p { margin: 0; }
 .hero-text { display: grid; gap: 20px; min-width: 0; }
 .hero h1 {
   font-family: var(--display);
-  font-weight: 800;
-  font-stretch: 122%;
+  font-weight: 600;
   font-size: clamp(2.9rem, 7.4vw, 5.4rem);
   line-height: 0.92;
   letter-spacing: -0.02em;
 }
 .thesis {
   font-family: var(--display);
-  font-weight: 600;
-  font-stretch: 72%;
+  font-weight: 500;
   font-size: clamp(1.7rem, 3.6vw, 2.45rem);
   line-height: 1.05;
   letter-spacing: -0.005em;
@@ -168,7 +166,7 @@ p { margin: 0; }
 section.block { border-top: 1px solid var(--rule); padding-block: clamp(40px, 6vw, 72px); }
 .block-head { display: grid; gap: 6px; margin-bottom: clamp(28px, 4vw, 44px); }
 .block-head h2 {
-  font-family: var(--display); font-weight: 750; font-stretch: 112%;
+  font-family: var(--display); font-weight: 500;
   font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1; letter-spacing: -0.01em;
 }
 
@@ -190,7 +188,7 @@ section.block { border-top: 1px solid var(--rule); padding-block: clamp(40px, 6v
 .status.paused::before { background: var(--ink-2); }
 .project-body { display: grid; gap: 18px; min-width: 0; }
 .project-body h3 {
-  font-family: var(--display); font-weight: 750; font-stretch: 104%;
+  font-family: var(--display); font-weight: 500;
   font-size: clamp(1.6rem, 3vw, 2.05rem); line-height: 1.05;
 }
 .repo { font-family: var(--mono); font-size: 0.8125rem; color: var(--ink-2); }
@@ -233,7 +231,7 @@ section.block { border-top: 1px solid var(--rule); padding-block: clamp(40px, 6v
 .job { display: grid; gap: 10px 48px; padding-block: 24px; border-bottom: 1px solid var(--rule); }
 @media (min-width: 860px) { .job { grid-template-columns: 210px minmax(0, 1fr); } }
 .job .when { font-family: var(--mono); font-size: 0.8125rem; color: var(--ink-2); font-variant-numeric: tabular-nums; padding-top: 4px; }
-.job h3 { font-family: var(--display); font-weight: 700; font-stretch: 100%; font-size: 1.5rem; line-height: 1.15; }
+.job h3 { font-family: var(--display); font-weight: 500; font-size: 1.5rem; line-height: 1.15; }
 .job .where { color: var(--ink-2); font-size: 0.9375rem; }
 .roles { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 14px; }
 .roles li { display: grid; gap: 2px; padding-left: 16px; border-left: 1px solid var(--rule); }
@@ -245,7 +243,7 @@ section.block { border-top: 1px solid var(--rule); padding-block: clamp(40px, 6v
 .contact { display: grid; gap: 20px; }
 .email-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
 .email {
-  font-family: var(--display); font-weight: 700; font-stretch: 100%;
+  font-family: var(--display); font-weight: 500;
   font-size: clamp(1.5rem, 5vw, 2.4rem); line-height: 1.1; color: var(--ink);
   text-decoration: none; overflow-wrap: anywhere; min-width: 0;
 }
