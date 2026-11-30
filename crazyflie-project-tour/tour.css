@@ -153,7 +153,9 @@ main, .foot-inner {
 a.src { font-family: var(--font-mono); font-size: 0.86em; white-space: nowrap; }
 a.src::after { content: " ↗"; font-size: 0.85em; }
 .click { cursor: pointer; }
-.click:focus-visible { outline: none; }
+/* A tap focuses a clickable SVG item too: no browser focus ring, which some phones draw white over the selection. */
+.click:focus, .click:focus-visible { outline: none; }
+.click { -webkit-tap-highlight-color: transparent; }
 .fig .click:focus-visible rect { stroke: var(--accent) !important; stroke-width: 2.5; }
 
 /* Shared SVG marks */
@@ -179,7 +181,23 @@ a.src::after { content: " ↗"; font-size: 0.85em; }
 .layer:hover rect.box { stroke: var(--ink-3); }
 .layer.sel rect.box { stroke: var(--accent); stroke-width: 2; }
 .layer.sel text { fill: var(--ink); }
-.layer.adapter rect.box { fill: #3b2f2e; }
+/* Chapter 1's layers match the overview's step lists: an owner side bar, and a selection in the owner's color. */
+.layer rect.bar { stroke: none; fill: var(--line-2); }
+.layer.project rect.bar { fill: var(--own-project); }
+.layer.cflib rect.bar { fill: var(--own-cflib); }
+.layer.firmware rect.bar { fill: var(--own-firmware); }
+.layer.sel.project rect.box { stroke: var(--own-project); }
+.layer.sel.cflib rect.box { stroke: var(--own-cflib); }
+.layer.sel.firmware rect.box { stroke: var(--own-firmware); }
+/* Hover highlights in the owner's color too, on every owner-marked item. */
+.layer.project:hover rect.box { stroke: var(--own-project); }
+.layer.cflib:hover rect.box { stroke: var(--own-cflib); }
+.layer.firmware:hover rect.box { stroke: var(--own-firmware); }
+.mod.reading.project:hover { border-color: var(--own-project); }
+.mod.reading.cflib:hover { border-color: var(--own-cflib); }
+.mod.reading.firmware:hover { border-color: var(--own-firmware); }
+.node.project:hover { border-color: var(--own-project); }
+.node.firmware:hover { border-color: var(--own-firmware); }
 
 /* Module map */
 .modules { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -411,7 +429,10 @@ ul.failed a.src { white-space: normal; }
 .trip .td { fill: var(--ink-3); font-size: 12px; }
 #trip .gl { font-size: 11.5px; }
 .trip:hover rect.box { stroke-width: 2; }
-.trip.sel rect.box { stroke: var(--ink); stroke-width: 2.2; fill: #34403f; }
+.trip.sel rect.box { stroke: var(--accent); stroke-width: 2.4; fill: #34403f; }
+.trip.sel.project rect.box { stroke: var(--own-project); }
+.trip.sel.cflib rect.box { stroke: var(--own-cflib); }
+.trip.sel.firmware rect.box { stroke: var(--own-firmware); }
 .lane { fill: none; stroke: var(--ink-3); stroke-width: 1.2; stroke-dasharray: 6 4; }
 .trip.lane-tag rect.box { fill: var(--bg); stroke: var(--ink-3); }
 .trip.lane-tag text { fill: var(--ink-2); font-size: 11px; font-weight: 600; letter-spacing: 0.03em; }
@@ -419,6 +440,7 @@ ul.failed a.src { white-space: normal; }
 .legend i.own-project { background: var(--own-project); }
 .legend i.own-cflib { background: var(--own-cflib); }
 .legend i.own-firmware { background: var(--own-firmware); }
+.legend i.own-radio { background: var(--line-2); }
 .legend i.lane-key { height: 11px; background: none; border: 1.5px dashed var(--ink-3); border-radius: 3px; }
 .label.own::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 0.45rem; vertical-align: 0.06em; }
 .label.own.project::before { background: var(--own-project); }
