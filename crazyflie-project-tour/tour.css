@@ -572,7 +572,7 @@ footer { border-top: 1px solid var(--line); margin-top: 2rem; }
 .blueprint .bp-corner { stroke: var(--blueprint); stroke-opacity: 0.55; stroke-width: 1.2; }
 .blueprint .bp-rail { stroke: var(--line-2); stroke-width: 1; }
 .blueprint .bp-lane { stroke-width: 4.5; stroke-linecap: round; stroke-dasharray: 0.1 14; }
-.blueprint .bp-lane-in { stroke: var(--own-firmware); }
+.blueprint .bp-lane-in { stroke: var(--own-firmware); stroke-dasharray: 0.1 9 0.1 21 0.1 6 0.1 14 0.1 30; } /* uneven gaps, like cflib's thread in chapter 1's Two Threads image; one period is 80.5 */
 .blueprint .bp-lane-out { stroke: var(--own-project); }
 .blueprint .bp-beam { stroke-dasharray: 2 4; }
 .sheet-readout { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1.3rem; padding: 0.6rem 0.9rem; border-top: 1px solid var(--line); font: 0.75rem/1.4 var(--font-mono); color: var(--ink-3); font-variant-numeric: tabular-nums; }
@@ -610,7 +610,7 @@ footer { border-top: 1px solid var(--line); margin-top: 2rem; }
 .blueprint .bp-fail-drone { transform: translate(14px, 7px); }
 .blueprint .bp-planned { stroke-dasharray: 2 2; stroke-opacity: 0.6; }
 @media (prefers-reduced-motion: no-preference) {
-  .blueprint .bp-lane-in { animation: bp-lane-in 0.7s linear infinite; }
+  .blueprint .bp-lane-in { animation: bp-lane-in 4s linear infinite; }
   .blueprint .bp-lane-out { animation: bp-lane-out 0.7s linear infinite; }
   .blueprint .bp-beam { animation: bp-march 0.8s linear infinite; }
   .blueprint .bp-flow { animation: bp-flow 1.2s linear infinite; }
@@ -638,7 +638,7 @@ footer { border-top: 1px solid var(--line); margin-top: 2rem; }
   .blueprint .bp-break { animation: bp-break 4s linear infinite; }
   .blueprint .bp-land { stroke-dasharray: 1 2; animation: bp-land 4s ease-in-out infinite; }
 }
-@keyframes bp-lane-in { to { stroke-dashoffset: 14.1; } }
+@keyframes bp-lane-in { to { stroke-dashoffset: -80.5; } }
 @keyframes bp-lane-out { to { stroke-dashoffset: -14.1; } }
 @keyframes bp-flow { to { stroke-dashoffset: -9; } }
 @keyframes bp-spin { to { transform: rotate(360deg); } }
