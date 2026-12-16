@@ -325,7 +325,7 @@ html { scroll-behavior: smooth; }
       <div class="projects">
         <article class="project" id="drone" aria-labelledby="drone-h">
           <dl class="meta">
-            <div><dt class="label">Status</dt><dd><span class="status">In progress</span><br>First flight milestone done in six field-test sessions; now refactoring and reviewing the code before the next flights</dd></div>
+            <div><dt class="label">Status</dt><dd><span class="status">In progress</span><br>First flight milestone done in six field-test sessions. After a refactor and code review, the seventh session flew the same tests again, and every flight met its pass criteria</dd></div>
             <div><dt class="label">Started</dt><dd>2026</dd></div>
             <div><dt class="label">Language</dt><dd>Python 3.12</dd></div>
             <div><dt class="label">Tools</dt><dd>cflib, pytest, pyright (strict), ruff, GitHub Actions, Claude Code</dd></div>
@@ -392,6 +392,10 @@ html { scroll-behavior: smooth; }
                 <div><h4>Landing drift, measured and accepted</h4><p>By the sixth session, landings came down 7–10 cm from the mark. The logs and the firmware source traced the rest to the firmware resetting its trim partway through the landing. Rather than fork the firmware, a hiding spot now needs 25 cm clear in every direction.</p></div>
                 <span class="ref">ADR-0073</span>
               </li>
+              <li>
+                <div><h4>The same flights, after a refactor</h4><p>After a refactor of the drone code, the seventh session flew the first milestone's tests again: both failsafes and a 0.5 m hover. Every flight met its pass criteria, and the emergency stop and the rescue landing flew for the first time.</p></div>
+                <span class="ref">Airworthy 1</span>
+              </li>
             </ul>
             <div class="clips">
               <figure class="clip">
@@ -404,7 +408,7 @@ html { scroll-behavior: smooth; }
               </figure>
             </div>
             </div>
-            <p class="process">Every design decision is written up with the options considered, 115 records so far. Real flights follow a written field-testing plan: pass criteria set before each session, results fed back into the design. Implementation is AI-assisted; <a href="#workflow">here's how I work with Claude</a>.</p>
+            <p class="process">Every design decision is written up with the options considered, 119 records so far. Real flights follow a written field-testing plan: pass criteria set before each session, results fed back into the design. Implementation is AI-assisted; <a href="#workflow">here's how I work with Claude</a>.</p>
           </div>
         </article>
 
@@ -475,7 +479,7 @@ html { scroll-behavior: smooth; }
           <ul class="items">
             <li>
               <div><h4>A paper trail for every decision</h4><p>Each design decision is its own short record, approved by me. Claude lays out the options, flags the risks and reminds me of earlier decisions that conflict. The records let Claude work within the design, or propose a new decision that amends it.</p></div>
-              <span class="ref">115 records</span>
+              <span class="ref">119 records</span>
             </li>
             <li>
               <div><h4>One shared vocabulary</h4><p>A glossary of approved terms, used exactly in code, docs and conversation, plus a style guide. Claude proposes new terms; I approve them.</p></div>
@@ -487,14 +491,14 @@ html { scroll-behavior: smooth; }
             </li>
             <li>
               <div><h4>Then I read every line</h4><p>After Claude's review, I go through the code line by line. What I find becomes a new style rule or an entry in the mistakes log, so the next review knows to look for it.</p></div>
-              <span class="ref">417 mistakes logged</span>
+              <span class="ref">441 mistakes logged</span>
             </li>
             <li>
               <div><h4>Explain it back</h4><p>Claude quizzes me as we work, asking me to explain design decisions back, so I can defend every part of the project.</p></div>
               <span class="ref">Checkpoints</span>
             </li>
             <li>
-              <div><h4>Tests on every push</h4><p>Claude writes the tests and proves each one by planting the bug it should catch. The full suite, over 1,200 tests, runs in continuous integration on every push.</p></div>
+              <div><h4>Tests on every push</h4><p>Claude writes the tests and proves each one by planting the bug it should catch. The full suite, over 1,500 tests, runs in continuous integration on every push.</p></div>
               <span class="ref">GitHub Actions</span>
             </li>
           </ul>
