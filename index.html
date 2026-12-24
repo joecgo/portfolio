@@ -192,18 +192,16 @@ section.block { border-top: 1px solid var(--rule); padding-block: clamp(40px, 6v
   font-size: clamp(1.6rem, 3vw, 2.05rem); line-height: 1.05;
 }
 .repo { font-family: var(--mono); font-size: 0.8125rem; color: var(--ink-2); }
-.lede { font-size: 1.1875rem; line-height: 1.5; max-width: 36em; }
-.project-body > p { max-width: 38em; }
+.project-body > p { max-width: 46em; }
 .subhead { margin-top: 10px; }
 
-.items { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--rule); }
+.items { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
 .items li {
   display: grid; gap: 4px 24px;
-  padding-block: 16px; border-bottom: 1px solid var(--rule);
 }
 @media (min-width: 640px) { .items li { grid-template-columns: minmax(0, 1fr) auto; } }
 .items h4 { font-family: var(--body); font-size: 1.0625rem; font-weight: 700; line-height: 1.35; }
-.items p { color: var(--ink-2); max-width: 38em; margin-top: 3px; }
+.items p { color: var(--ink-2); max-width: 46em; margin-top: 3px; }
 .items .ref {
   font-family: var(--mono); font-size: 0.75rem; color: var(--ink-2);
   white-space: nowrap; padding-top: 3px; font-variant-numeric: tabular-nums;
@@ -325,12 +323,12 @@ html { scroll-behavior: smooth; }
       <div class="projects">
         <article class="project" id="drone" aria-labelledby="drone-h">
           <dl class="meta">
-            <div><dt class="label">Status</dt><dd><span class="status">In progress</span><br>First two milestones done in seven field-test sessions.</dd></div>
+            <div><dt class="label">Status</dt><dd><span class="status">In progress</span><br>First two milestones done in seven field-test sessions. Now building the third, Fetch.</dd></div>
             <div><dt class="label">Started</dt><dd>2026</dd></div>
             <div><dt class="label">Language</dt><dd>Python 3.12</dd></div>
             <div><dt class="label">Tools</dt><dd>cflib, pytest, pyright (strict), ruff, GitHub Actions, Claude Code</dd></div>
             <div><dt class="label">Hardware</dt><dd>Crazyflie 2.1+ with Flow, Multi-ranger and Buzzer decks</dd></div>
-            <div><dt class="label">Links</dt><dd class="links"><a href="crazyflie-project-tour/" target="_blank" rel="noopener">Project tour ↗</a><a href="https://github.com/joecgo/crazyflie-behavior" target="_blank" rel="noopener">Code ↗</a><a href="https://github.com/joecgo/crazyflie-behavior/tree/main/docs/decisions" target="_blank" rel="noopener">Decision records ↗</a></dd></div>
+            <div><dt class="label">Links</dt><dd class="links"><a href="crazyflie-project-tour/" target="_blank" rel="noopener">Project tour ↗</a><a href="https://github.com/joecgo/crazyflie-behavior" target="_blank" rel="noopener">Code ↗</a><a href="crazyflie-project-tour/flight-viewer.html" target="_blank" rel="noopener">Flight Viewer ↗</a><a href="https://github.com/joecgo/crazyflie-behavior/blob/main/ARCHITECTURE.md" target="_blank" rel="noopener">Architecture ↗</a></dd></div>
           </dl>
 
           <div class="project-body">
@@ -338,41 +336,38 @@ html { scroll-behavior: smooth; }
               <p class="repo">crazyflie-behavior</p>
               <h3 id="drone-h">Hide-and-seek drone</h3>
             </div>
-            <p class="lede">A Crazyflie nano drone that plays hide-and-seek with a small child, built with techniques from game NPCs: a map of the room, hiding-spot selection and line-of-sight checks, on a robot whose sensors are noisy and whose position drifts.</p>
-            <p>While the child waits behind a gate, the drone flies off, lands behind a wall and turns its motors off. The child hunts for it, helped by a flash-and-chirp hint every 15 seconds. When they pick it up, it lights up and the computer plays a fanfare.</p>
+            <p>A Crazyflie nano drone that plays hide-and-seek with a small child, built with techniques from game NPCs: a map of the room, hiding-spot selection and line-of-sight checks, on a robot whose sensors are noisy and whose position drifts.</p>
+            <p>While the child waits behind a gate, the drone flies off, lands behind a wall and turns its motors off. The drone flies only while the play area is empty, so a child only ever meets it with its motors off. The child hunts for it, helped by a flash-and-chirp hint every 15 seconds. When they pick it up, it lights up and the computer plays a fanfare. The current milestone, Fetch, builds the first piece of that game: the drone flies to a landing point, a player picks it up, and it goes again from the launch point.</p>
 
             <figure class="shot">
               <a href="crazyflie-project-tour/" target="_blank" rel="noopener"><img src="media/tour-flight.png?v=2" width="800" height="400" alt="Project tour: a chart of height against time for a take-off, hover and landing, with the drone partway down."></a>
               <figcaption>From the <a href="crazyflie-project-tour/" target="_blank" rel="noopener">project tour</a>'s flight animation: a take-off and landing modeled from the code's numbers, not a recorded flight.</figcaption>
             </figure>
 
-            <p class="label subhead">Design decisions</p>
-            <ul class="items">
+            <p class="label subhead">Project pillars</p>
+            <ol class="items">
               <li>
-                <div><h4>Safe because of how the game works</h4><p>The drone flies only while the play area is empty, then lands and stops its motors before the search begins. A child only ever meets a drone with its motors off.</p></div>
-                <span class="ref">ADR-0016</span>
+                <div><h4>1. Never drop the drone</h4><p>Unless the radio link is lost, the program hangs or I hit the emergency stop, every way out of a flight <a href="crazyflie-project-tour/safety.html#s7" target="_blank" rel="noopener">ends in a landing</a>. The motors turn off only when the downward sensor clearly shows the floor. If that sensor stops working, the drone keeps descending slowly until a time limit says it must have landed.</p></div>
               </li>
               <li>
-                <div><h4>One narrow path to the motors</h4><p>Only the safety layer commands the drone. The operator's kill switch is the single exception: it can only cut the motors, and it runs on its own thread so it still works if the tick loop hangs.</p></div>
-                <span class="ref">ADR-0008 · 0013</span>
+                <div><h4>2. Safety has the final say</h4><p>The <a href="crazyflie-project-tour/safety.html" target="_blank" rel="noopener">safety layer</a> judges every command, and a missing or old reading counts as unsafe. When the battery runs low in mid-flight, it lands the drone, whatever the behavior is asking for. Only the emergency stop goes around it: a separate script that cuts the motors.</p></div>
               </li>
               <li>
-                <div><h4>It always lands</h4><p>The drone only turns off its motors when its downward sensor clearly shows it's on the floor. If that sensor stops working, the drone keeps descending slowly until a time limit says it must have landed. A bad reading can never shut the motors off in mid-air.</p></div>
-                <span class="ref">ADR-0012 · 0019</span>
+                <div><h4>3. One steady tick</h4><p>The program reads, decides and sends 20 times a second, and nothing inside a <a href="crazyflie-project-tour/tick.html" target="_blank" rel="noopener">tick</a> waits. A take-off command starts the climb and returns at once, and the ticks after it watch how it's going. Even console output is printed on another thread, so it can't hold up a flight.</p></div>
               </li>
               <li>
-                <div><h4>Game instincts, robot rules</h4><p>A game keeps playing and logs the failure. Here, a failure that leaves flight safe is logged and worked around, and one that makes flight unsafe makes the drone fail safe.</p></div>
-                <span class="ref">ADR-0020</span>
+                <div><h4>4. Hardware behind an interface</h4><p>Behaviors never see the drone's library, which stays inside the <a href="crazyflie-project-tour/adapter.html" target="_blank" rel="noopener">Crazyflie adapter</a>, so everything runs without a drone. The hover program flies a mock drone by default and the real Crazyflie with one extra flag, with the same behavior and safety code.</p></div>
               </li>
               <li>
-                <div><h4>Hardware behind an interface</h4><p>Behavior code talks only to a drone interface, so the same logic runs against a mock or the real Crazyflie, on a 20 Hz tick loop with a swappable clock for tests.</p></div>
-                <span class="ref">ADR-0002 · 0009 · 0023</span>
+                <div><h4>5. Functional core, imperative shell</h4><p>Decisions are pure functions on frozen data, and only the outer layer sends, logs or keeps state. Each safety rule is a small function that takes a <a href="crazyflie-project-tour/index.html#s2" target="_blank" rel="noopener">snapshot</a> and answers, so it can be tested with a made-up snapshot and no drone.</p></div>
               </li>
               <li>
-                <div><h4>A lost link is never silent</h4><p>If the radio link drops, the program stops with an error instead of finishing a landing it can no longer send, and the log says whether the drone may still be flying and how to get it down. The firmware's own landing is kept as the last resort, for when the project's landing fails.</p></div>
-                <span class="ref">ADR-0084 · 0086</span>
+                <div><h4>6. Log every failure</h4><p>Like a video game, the program logs every failure. The drone keeps flying when it's safe and lands when it isn't. If the <a href="crazyflie-project-tour/adapter.html#s8" target="_blank" rel="noopener">radio link drops</a>, the program stops with an error, and the log says whether the drone may still be flying and how to get it down.</p></div>
               </li>
-            </ul>
+              <li>
+                <div><h4>7. Every flight can be replayed</h4><p>A run records what the drone knew, what was asked and what safety decided. Recordings of seven flights showed why the climb pauses for about half a second on each take-off: the firmware brakes as it switches to the next move. You can step through real flights in the <a href="crazyflie-project-tour/flight-viewer.html" target="_blank" rel="noopener">Flight Viewer</a>.</p></div>
+              </li>
+            </ol>
             <p class="label subhead">From the field</p>
             <div class="split">
             <ul class="items">
@@ -382,15 +377,15 @@ html { scroll-behavior: smooth; }
               </li>
               <li>
                 <div><h4>Near the floor, the flow sensor lies</h4><p>The drone slid as it landed. The analysis showed its optical-flow reading goes bad close to the floor, so take-off and landing now cross that zone level, holding vertical speed only.</p></div>
-                <span class="ref">ADR-0048</span>
+                <span class="ref">First flight 1</span>
               </li>
               <li>
                 <div><h4>Slow climbs, traced into the firmware</h4><p>In the third session, climbs stalled near the floor. The flight logs and the firmware source showed the firmware's starting thrust sat far below what this drone needs to hover, so the adapter now sets it at connect. The fourth session confirmed it: lift-off in under half a second, and no more slow climbs.</p></div>
-                <span class="ref">ADR-0061</span>
+                <span class="ref">First flight 3 · 4</span>
               </li>
               <li>
                 <div><h4>Landing drift, measured and accepted</h4><p>By the sixth session, landings came down 7–10 cm from the mark. The logs and the firmware source traced the rest to the firmware resetting its trim partway through the landing. Rather than fork the firmware, a hiding spot now needs 25 cm clear in every direction.</p></div>
-                <span class="ref">ADR-0073</span>
+                <span class="ref">First flight 6</span>
               </li>
               <li>
                 <div><h4>The same flights, after a refactor</h4><p>After a refactor of the drone code, the seventh session flew the first milestone's tests again: both failsafes and a 0.5 m hover. Every flight met its pass criteria, and the emergency stop and the rescue landing flew for the first time.</p></div>
@@ -404,11 +399,11 @@ html { scroll-behavior: smooth; }
               </figure>
               <figure class="clip">
                 <video src="media/hover-landing.mp4" poster="media/hover-landing.jpg" width="480" height="854" autoplay muted loop playsinline preload="metadata" aria-label="The drone descends from a hover onto a tiled floor and lands."></video>
-                <figcaption>The end of the first 60-second hover at 0.5 m. It landed about 4 cm from the take-off point, after a short slide on the floor that led to ADR-0048.</figcaption>
+                <figcaption>The end of the first 60-second hover at 0.5 m. It landed about 4 cm from the take-off point, after a short slide on the floor that led to the level landing.</figcaption>
               </figure>
             </div>
             </div>
-            <p class="process">Every design decision is written up with the options considered, 119 records so far. Real flights follow a written field-testing plan: pass criteria set before each session, results fed back into the design. Implementation is AI-assisted; <a href="#workflow">here's how I work with Claude</a>.</p>
+            <p class="process">Every design decision starts from written options with their trade-offs. Real flights follow a written field-testing plan: pass criteria set before each session, results fed back into the design. Implementation is AI-assisted; <a href="#workflow">here's how I work with Claude</a>.</p>
           </div>
         </article>
 
@@ -426,7 +421,7 @@ html { scroll-behavior: smooth; }
               <p class="repo">GenevaEngine</p>
               <h3 id="engine-h">Geneva Engine</h3>
             </div>
-            <p class="lede">A custom C++ engine built from scratch for physics-driven games, where the gameplay comes from mechanical constructions like soft bodies and linkages.</p>
+            <p>A custom C++ engine built from scratch for physics-driven games, where the gameplay comes from mechanical constructions like soft bodies and linkages.</p>
             <p>The core problems are the ones robots have too: a fixed-rate update loop, rigid-body physics, and state machines that turn commands into motion.</p>
 
             <div class="split">
@@ -470,35 +465,34 @@ html { scroll-behavior: smooth; }
         <dl class="meta">
           <div><dt class="label">Used on</dt><dd>Hide-and-seek drone</dd></div>
           <div><dt class="label">Tools</dt><dd>Claude Code, custom skills, GitHub Actions</dd></div>
-          <div><dt class="label">Links</dt><dd class="links"><a href="https://github.com/joecgo/crazyflie-behavior/tree/main/docs/decisions" target="_blank" rel="noopener">Decision records ↗</a><a href="https://github.com/joecgo/crazyflie-behavior/blob/main/docs/claude-mistakes.md" target="_blank" rel="noopener">Mistakes log ↗</a><a href="https://github.com/joecgo/crazyflie-behavior/blob/main/REVIEW.md" target="_blank" rel="noopener">Review checklist ↗</a></dd></div>
+          <div><dt class="label">Links</dt><dd class="links"><a href="https://github.com/joecgo/crazyflie-behavior/blob/main/ARCHITECTURE.md" target="_blank" rel="noopener">Architecture ↗</a><a href="https://github.com/joecgo/crazyflie-behavior/blob/main/REVIEW.md" target="_blank" rel="noopener">Review checklist ↗</a></dd></div>
         </dl>
 
         <div class="project-body">
-          <p class="lede">I use Claude Code to write the code, and I make the design decisions and supervise. The workflow keeps the code in line with the design: one written account of how the project is designed, and one set of words to describe it.</p>
+          <p>I use Claude Code to write the code, and I make the design decisions and supervise. The workflow keeps the code in line with the design: one written account of how the project is designed, and one set of words to describe it.</p>
 
           <ul class="items">
             <li>
-              <div><h4>A paper trail for every decision</h4><p>Each design decision is its own short record, approved by me. I have Claude lay out the options, flag the risks and point out earlier decisions that conflict. The records keep its code within the design, and a change to the design needs a new record.</p></div>
-              <span class="ref">119 records</span>
+              <div><h4>I make every design decision</h4><p>I have Claude lay out the options, flag the risks and point out conflicts with the current design, then I choose. The commit that builds a decision says what was decided and why. One architecture page holds the pillars and the rules that keep the code within the design, and it changes only when I ask.</p></div>
+              <span class="ref">ARCHITECTURE.md</span>
             </li>
             <li>
               <div><h4>One shared vocabulary</h4><p>A glossary of approved terms, used exactly in code, docs and conversation, plus a style guide. A new term needs my approval before it goes into the code.</p></div>
               <span class="ref">docs/glossary.md</span>
             </li>
             <li>
-              <div><h4>A review that knows the project</h4><p>I built a custom skill, <code>/project-review</code>, to use instead of a plain code review. It checks the code against the decision records, the glossary, the style guide and a checklist built from Claude's past mistakes, so it reviews the documentation as well as the code.</p></div>
+              <div><h4>A review that knows the project</h4><p>I built a custom skill, <code>/project-review</code>, to use instead of a plain code review. It checks the code against the architecture, the glossary, the style guide and 12 questions about what goes wrong on a real drone, such as late readings, missing values and a flight cut off halfway.</p></div>
               <span class="ref">/project-review</span>
             </li>
             <li>
-              <div><h4>Then I read every line</h4><p>After that review, I go through the code line by line. What I find becomes a new style rule or an entry in the mistakes log, so the next review knows to look for it.</p></div>
-              <span class="ref">441 mistakes logged</span>
+              <div><h4>Then I read every line</h4><p>After that review, I go through the code line by line. When a mistake could happen again, I add a guard for it: a test, a style rule or a review question.</p></div>
+              <span class="ref">REVIEW.md</span>
             </li>
             <li>
               <div><h4>Explain it back</h4><p>I use Claude to quiz me as I build, explaining design decisions back, so I can defend every part of the project.</p></div>
-              <span class="ref">Checkpoints</span>
             </li>
             <li>
-              <div><h4>Tests on every push</h4><p>Claude writes the tests and proves each one by planting the bug it should catch. The full suite, over 1,500 tests, runs in continuous integration on every push.</p></div>
+              <div><h4>Tests on every push</h4><p>I approve the list of tests first. Claude writes them and proves each one by planting the bug it should catch. The full suite, over 1,600 tests, runs in continuous integration on every push.</p></div>
               <span class="ref">GitHub Actions</span>
             </li>
           </ul>
