@@ -36,6 +36,6 @@ done
 git -C "$hikes_source" init -q
 git -C "$hikes_source" fetch -q --depth 1 https://github.com/joecgo/hikes "$hikes_commit"
 git -C "$hikes_source" checkout -q FETCH_HEAD
-python3 "$hikes_source/build.py" "$site/hikes"
+python3 "$hikes_source/build.py" "$site/hikes" --pages "$site"
 
 echo "Built $site with the tour at $commit and the hikes pages at $hikes_commit"
