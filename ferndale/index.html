@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 :root{color-scheme:dark;
-/* The same colors and fonts as joecgo.com and its project tour pages. */
+/* Colors and fonts follow the rest of the website. */
 --paper:#1a2022;--surface:#232b2e;--raised:#2b3538;--ink:#e9edec;--ink-2:#a9b9b6;--rule:#3a4649;--rule-2:#6b7d7f;
 --signal:#ef6a5e;--signal-ink:#ff8f84;--teal:#3fc1a8;--amber:#f4a261;--blue:#8fc3ff;--yellow:#f7e07a;
 --display:"Bai Jamjuree",system-ui,sans-serif;--body:"Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -36,10 +36,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 #ainote{background:var(--surface);border-bottom:2px solid var(--signal);font-size:1rem;line-height:1.45}
 #ainote .wrap{padding-top:12px;padding-bottom:12px}
 #ainote b{display:block;color:var(--signal-ink)}
-.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding-top:10px;padding-bottom:10px;border-bottom:1px solid var(--rule)}
+.top{padding-top:10px;padding-bottom:10px;border-bottom:1px solid var(--rule)}
 .top a{font-family:var(--mono);text-decoration:none;display:inline-flex;align-items:center;min-height:40px}
-.top .site{font-size:.875rem;font-weight:600;color:var(--ink)}
-.top nav{display:flex;flex-wrap:wrap;gap:0 20px}
+.top nav{display:flex;flex-wrap:wrap;gap:0 24px}
 .top nav a{font-size:.8125rem;color:var(--ink-2);letter-spacing:.02em}
 .top a:hover{color:var(--ink);text-decoration:underline}
 .hero{padding-top:clamp(28px,5vw,60px);padding-bottom:clamp(24px,4vw,44px)}
@@ -174,8 +173,7 @@ details li{margin-bottom:.5em;overflow-wrap:anywhere}
 </head>
 <body>
 <aside id="ainote" aria-label="About this page"><div class="wrap"><b>This page is an AI-generated work in progress.</b> It may contain mistakes, and it will change. Each fact lists its source, so you can check it.</div></aside>
-<div class="wrap top"><a class="site" href="https://joecgo.com/">joecgo.com</a>
-<nav aria-label="Sections"><a href="#stage">Timeline</a><a href="#story">Story</a><a href="#buildings">Buildings</a><a href="#sources">Sources</a></nav></div>
+<div class="wrap top"><nav aria-label="Sections"><a href="#stage">Timeline</a><a href="#story">Story</a><a href="#buildings">Buildings</a><a href="#sources">Sources</a></nav></div>
 <header class="wrap hero">
 <h1>The land under Ferndale’s pioneer cabins</h1>
 <p>The cabins in Pioneer Park were brought here from around Whatcom County. The land they first stood on was Nooksack, Lummi and Semiahmoo land. The cabins were saved. Much of what was here before them was not.</p><p>Drag the slider, or press Next.</p>
