@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Hunter 45 to 50 route</title>
+<meta name="claude:search" content="A phone-friendly leveling guide for an Alliance hunter in World of Warcraft: Forever, from level 45 to 50. It gives a route through Tanaris, Feralas, Maraudon and Zul'Farrak with the route drawn on the in-game maps, game screenshots, quest lists, pet taming spots, talents, bows and dangers. Desert dusk colours. Also known as a WoW quest route or leveling walkthrough.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Grenze:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fffaf6;--ink:#2b1733;--soft:#66506c;--band:#3b1d45;--bandink:#fff1e6;--sand:#ffe3c9;--line:#e6cfc4;--route:#c2185b;--land:#fbe0c2;--grid:#eac59d;--tick:#865a33;--haz:#b3261e;--pet:#0b6e6a;--link:#9c1450;--chip:#f6e2ee}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#1b1021;--ink:#fbeee4;--soft:#ceb8c6;--band:#3b1d45;--bandink:#fff1e6;--sand:#34203a;--line:#4b3350;--route:#ff6fa3;--land:#3a2733;--grid:#543a46;--tick:#d3ab8f;--haz:#ff8a7d;--pet:#57cdc5;--link:#ff9cc0;--chip:#47264a}}
+:root[data-theme=light]{color-scheme:light;--bg:#fffaf6;--ink:#2b1733;--soft:#66506c;--sand:#ffe3c9;--line:#e6cfc4;--route:#c2185b;--land:#fbe0c2;--grid:#eac59d;--tick:#865a33;--haz:#b3261e;--pet:#0b6e6a;--link:#9c1450;--chip:#f6e2ee}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1021;--ink:#fbeee4;--soft:#ceb8c6;--sand:#34203a;--line:#4b3350;--route:#ff6fa3;--land:#3a2733;--grid:#543a46;--tick:#d3ab8f;--haz:#ff8a7d;--pet:#57cdc5;--link:#ff9cc0;--chip:#47264a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:8px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.5 "Alegreya Sans","Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Grenze,Georgia,serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:48px}h2{font-size:36px}h3{font-size:25px;margin:30px 0 10px}
+h4{font-size:19px;line-height:1.25;margin:0 0 4px;font-weight:800}
+p{margin:0 0 12px}a{color:var(--link)}img{display:block;max-width:100%;height:auto}
+.in{max-width:720px;margin:0 auto;padding:0 16px}
+.hero{background:var(--band);color:var(--bandink)}
+.hero img{width:100%;max-height:520px;object-fit:cover}
+.hero .in{padding-top:20px;padding-bottom:24px}
+.hero p{font-size:20px;line-height:1.4;margin:10px 0 0}.hero small{display:block;margin-top:14px;font-size:14px;opacity:.85}.hero a{color:#ffc4d9}
+nav{background:var(--sand)}
+nav div{display:flex;flex-wrap:wrap;gap:0 4px;max-width:720px;margin:0 auto;padding:0 8px}
+nav a{padding:11px 8px;font-weight:700;color:var(--ink);text-decoration:none;font-size:16px}
+section{padding:34px 0 10px}
+.band{background:var(--band);color:var(--bandink);padding:26px 0 22px;margin-top:34px}
+.band .up{float:right;color:#ffc4d9;font-size:16px;font-weight:700;padding:6px 0 10px 16px}.band p{margin:8px 0 0;font-size:19px;line-height:1.4}.band b.l{font-size:16px;font-weight:700;color:#ffc79a}
+.tl{list-style:none;padding:0;margin:16px 0}
+.tl li{border-top:1px solid var(--line)}.tl li:last-child{border-bottom:1px solid var(--line)}
+.tl a{display:flex;gap:12px;align-items:center;padding:12px 0;color:inherit;text-decoration:none}
+.tl img{flex:none;width:104px;height:74px;object-fit:cover;border-radius:6px}
+.tl div{flex:1}.tl b{display:block;font-size:20px;line-height:1.15}.tl span{color:var(--route);font-weight:800;font-size:16px}.tl p{margin:0;font-size:16px;line-height:1.3;color:var(--soft)}
+figure{margin:16px 0}figcaption{font-size:15px;line-height:1.35;color:var(--soft);margin-top:6px}
+.pic img{width:100%;border-radius:6px}
+.map{display:block;width:100%;max-width:560px;height:auto;border-radius:6px}
+.case{fill:none;stroke:#2b0f24;stroke-opacity:.6;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
+.route{fill:none;stroke:#ff5c9e;stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:.5 7}
+.two{fill:none;stroke:#ff5c9e;stroke-width:2.6;stroke-linejoin:round}
+.ferry{stroke:#7df0e6;stroke-width:3;stroke-dasharray:6 5}
+.dot{fill:#c2185b;stroke:#fff;stroke-width:2}.num{fill:#fff;font-weight:800;font-size:14.5px;text-anchor:middle}
+.lab{fill:#fff;font-size:15px;font-weight:700;paint-order:stroke;stroke:#2b0f24;stroke-width:4px;stroke-linejoin:round}
+.haz{fill:none;stroke:#ff4a3d;stroke-width:3;stroke-dasharray:5 3}.hazt{fill:#ffc2b8;font-size:15px;font-weight:800;paint-order:stroke;stroke:#2b0f24;stroke-width:4px;stroke-linejoin:round}
+.pet{fill:#0b6e6a;stroke:#fff;stroke-width:1.5}.pett{fill:#fff;font-size:12.5px;font-weight:800;text-anchor:middle}
+.stops{list-style:none;padding:0;margin:18px 0}
+.stops>li{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--line)}.stops>li>div{flex:1}
+.n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--route);color:var(--bg);font-weight:800;text-align:center;line-height:30px;font-size:17px}
+.stops p{margin:4px 0 0}.xy{font-weight:700;color:var(--soft);font-size:16px;white-space:nowrap}
+.q{list-style:none;margin:6px 0;padding:0}.q li{padding:2px 0;line-height:1.35}
+.lv{display:inline-block;background:var(--chip);border-radius:4px;padding:0 6px;font-weight:700;font-size:15px}
+.swap{background:var(--sand);border-radius:8px;padding:14px 16px 4px;margin:18px 0}.swap h3{margin:0 0 6px;font-size:23px}
+ul.pl{padding-left:20px;margin:0 0 14px}ul.pl li,ol.pl li{margin:0 0 8px}ol.pl{padding-left:24px;margin:0 0 14px}
+.row{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}.row img{flex:none;width:96px;height:96px;object-fit:cover;border-radius:6px;background:#9a9a9a}.row div{flex:1}.row p{margin:2px 0 0;font-size:17px;line-height:1.4}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin:0 0 12px;font-size:17px;line-height:1.3}.bar span{font-weight:700}.bar em{font-style:normal;font-weight:800;grid-column:2;grid-row:1}.bar i{grid-column:1/3;height:12px;background:var(--sand);border-radius:3px;overflow:hidden}.bar u{display:block;height:12px;background:var(--pet)}.bar.top u{background:var(--route)}
+.fine{font-size:16px;line-height:1.45}.fine li{margin-bottom:6px}
+@media(min-width:700px){h1{font-size:60px}.hero .in{padding-top:28px}}
+</style></head><body>
+<header class="hero"><img src="img/hero-tanaris.jpg" width="1200" height="671" alt="Sunset over the dunes of Tanaris, with giant ribs sticking out of the sand">
+<div class="in"><h1>Hunter, 45 to 50</h1>
+<p>Quest in Tanaris, then Feralas, then come back to Tanaris for Zul’Farrak. At 48, fit in one Maraudon run for the best bow in this range.</p>
+<small>For Alliance hunters in World of Warcraft: Forever. Facts checked December 31, 2026. Screenshot: south Tanaris, by DudeGuy on Wowhead.</small></div></header>
+<nav id="top" aria-label="Sections"><div><a href="#route">Route</a><a href="#tanaris">Tanaris</a><a href="#feralas">Feralas</a><a href="#maraudon">Maraudon</a><a href="#zulfarrak">Zul’Farrak</a><a href="#hunter">Hunter</a><a href="#pets">Pets</a><a href="#dangers">Dangers</a></div></nav>
+
+<main><section id="route"><div class="in">
+<h2>The route</h2>
+<p style="margin-top:10px">All four stops are on Kalimdor, so flights stay short. The quests you pick up early also open the ones in Zul’Farrak. Level ranges are estimates.</p>
+<ol class="tl"><li><a href="#tanaris"><img src="img/tanaris-basilisk.jpg" alt="" width="1000" height="415"><div><b>Tanaris</b><span>45 to 47</span><p>Desert camps and pirates, packed close together</p></div></a></li><li><a href="#feralas"><img src="img/feralas-gazebo.jpg" alt="" width="1000" height="415"><div><b>Feralas</b><span>47 to 48</span><p>Best quest chains of the trip, and pet training</p></div></a></li><li><a href="#maraudon"><img src="img/desolace.jpg" alt="" width="1000" height="415"><div><b>Maraudon</b><span>48</span><p>One dungeon run for the best bow in this range</p></div></a></li><li><a href="#zulfarrak"><img src="img/zulfarrak.jpg" alt="" width="1000" height="415"><div><b>Tanaris again, with Zul’Farrak</b><span>48 to 50</span><p>Ogres, a turtle escort and a troll city</p></div></a></li></ol>
+<p>Numbers such as <span class="xy">64, 30</span> are map coordinates, across then down. A number in a box such as <span class="lv">46</span> is the quest’s level.</p>
+
+<h3>Before you leave the city</h3>
+<ul class="pl">
+<li><b>Ammo:</b> buy Jagged Arrows for a bow or Accurate Slugs for a gun. Fill your bags, because you’ll spend long stretches away from a city.</li>
+<li><b>Quiver:</b> the Quickdraw Quiver (bows) and Thick Leather Ammo Pouch (guns) give 13% ranged attack speed. Leatherworkers make both and can trade them.</li>
+<li><b>Training:</b> Aimed Shot, Arcane Shot and Mend Pet all got new ranks at 44. Your pet’s Growl got one at 40.</li>
+<li><b>Experience boosts:</b> most cooked food gives 5% more experience from kills for about 15 minutes. Log out at an inn so you build rested experience, which doubles kill experience.</li>
+</ul>
+<h3>Getting to Tanaris</h3>
+<p>If you’ve been in the Riverglades, take the ship from Powderfuse Port. It’s new in Forever and lands you at Steamwheedle Port, stop 2 on the first map. Otherwise sail from Menethil Harbor to Theramore, and fly to Gadgetzan if you have that flight point.</p>
+<figure class="pic "><img src="img/powderfuse.jpg" width="1000" height="481" alt="A walled goblin town beside the sea with a tall ship at its dock" loading="lazy"><figcaption>Powderfuse Port in the Riverglades, with the ship behind it. Picture: Blizzard, from the Forever “Found Photos” news post.</figcaption></figure>
+</div></section>
+
+<div class="band" id="tanaris"><div class="in"><a class="up" href="#top">Sections</a><b class="l">Levels 45 to 47</b><h2>1. Tanaris</h2><p>Three groups of enemies, all a short ride from two goblin towns. Many quests share the same camps, so you get paid several times for each fight.</p></div></div>
+<div class="in">
+<figure class="pic "><img src="img/gadgetzan.jpg" width="1000" height="544" alt="Two goblins on a sandy street in front of domed buildings in Gadgetzan" loading="lazy"><figcaption>Gadgetzan, your base here. This shot is from older Classic, by Dot Esports. Forever’s town may look a little different.</figcaption></figure>
+<figure class="mapfig" id="map-tanaris-1"><svg class="map" viewBox="0 0 380 231" role="img" aria-label="In-game map of Tanaris with the first visit drawn on it, six numbered stops"><image href="img/map-tanaris.jpg" x="-280.9" y="-66.1" width="826.1" height="550.9" preserveAspectRatio="none"/><polyline class="case" points="140.4,95.3 274.3,65.6 246.2,98.1 140.4,95.3 214.0,138.8 313.9,186.2 274.3,65.6 140.4,95.3 41.3,93.7"/><polyline class="route" points="140.4,95.3 274.3,65.6 246.2,98.1 140.4,95.3 214.0,138.8 313.9,186.2 274.3,65.6 140.4,95.3 41.3,93.7"/><circle class="case" cx="53.7" cy="51.2" r="17"/><circle class="haz" cx="53.7" cy="51.2" r="17"/><circle class="dot" cx="140.4" cy="95.3" r="12.5"/><text class="num" x="140.4" y="100.3">1</text><circle class="dot" cx="274.3" cy="65.6" r="12.5"/><text class="num" x="274.3" y="70.6">2</text><circle class="dot" cx="246.2" cy="98.1" r="12.5"/><text class="num" x="246.2" y="103.1">3</text><circle class="dot" cx="214.0" cy="138.8" r="12.5"/><text class="num" x="214.0" y="143.8">4</text><circle class="dot" cx="313.9" cy="186.2" r="12.5"/><text class="num" x="313.9" y="191.2">5</text><circle class="dot" cx="41.3" cy="93.7" r="12.5"/><text class="num" x="41.3" y="98.7">6</text><text class="hazt" text-anchor="start" x="74.7" y="56.2">Elite trolls</text><text class="lab" text-anchor="middle" x="126.4" y="76.3">Gadgetzan</text><text class="lab" text-anchor="middle" x="274.3" y="46.599999999999994">Steamwheedle Port</text><text class="lab" text-anchor="middle" x="299.9" y="215.2">Lost Rigger Cove</text><text class="lab" text-anchor="end" x="197.0" y="144.8">South camps</text></svg><figcaption>The route on the in-game map. Lines show the order of stops, not the exact road. Red rings are places to avoid. Map: Blizzard, from Wowhead’s Forever pages.</figcaption></figure>
+<ol class="stops">
+<li><span class="n">1</span><div><h4>Gadgetzan <span class="xy">51, 29</span></h4><ul class="q"><li><b>Wastewander Justice</b> <span class="lv">43</span></li><li><b>WANTED: Caliph Scorpidsting</b> <span class="lv">46</span> from the poster</li><li><b>Gnomish Garbage</b> <span class="lv">45</span></li><li><b>Gadgetzan Water Survey</b> <span class="lv">46</span></li><li><b>Handle With Care</b> <span class="lv">47</span></li></ul><p>Get the flight point and set your hearth at the inn. Hold on to Handle With Care until the Darnassus trip later.</p></div></li>
+<li><span class="n">2</span><div><h4>Steamwheedle Port <span class="xy">67, 24</span></h4><ul class="q"><li><b>Southsea Shakedown</b> <span class="lv">45</span></li><li><b>Pirate Hats Ahoy!</b> <span class="lv">45</span></li><li><b>WANTED: Andre Firebeard</b> <span class="lv">45</span> from the poster</li><li><b>Screecher Spirits</b> <span class="lv">44</span></li><li><b>Dunemaul Dues</b> <span class="lv">47</span> new in Forever</li></ul><p>Pick everything up now, because you come back this way. Keep Screecher Spirits for Feralas and Dunemaul Dues for your second visit.</p></div></li>
+<li><span class="n">3</span><div><h4>North bandit camps <span class="xy">64, 30</span></h4><ul class="q"><li><b>More Wastewander Justice</b> <span class="lv">44</span> in Gadgetzan, only after the first one</li></ul><p>Kill 10 Wastewander Bandits and 10 Thieves. They stand in mixed groups, so send the pet at one and trap a second. Then hand in at Gadgetzan, which opens the next quest.</p></div></li>
+<li><span class="n">4</span><div><h4>South bandit camps <span class="xy">60, 37</span></h4><p>Kill 10 Shadow Mages, 8 Rogues and 6 Assassins. Look for Caliph Scorpidsting, who is level 46, and dump the gnomish waste crate out here, well away from town.</p></div></li>
+<li><span class="n">5</span><div><h4>Lost Rigger Cove <span class="xy">72, 46</span></h4><p>You need 10 each of Pirates, Freebooters, Dock Workers and Swashbucklers, plus 20 hats. Andre Firebeard is at 73, 47. If Ship Schedules drops, right-click it: it starts a quest worth 4,850 experience. Then hand in at the port and at Gadgetzan.</p></div></li>
+<li><span class="n">6</span><div><h4>Sandsorrow Watch pool <span class="xy">39, 29</span></h4><p>Use the dowsing widget at the water, then go back to Gadgetzan. Don’t drift north: the trolls by Zul’Farrak are elite.</p></div></li>
+</ol>
+<div class="swap"><h3>For fun: a pirate treasure hunt</h3><p>The pirates at stop 5 drop footlockers that can hold pieces of a treasure map. Put the three pieces together for Cuergo’s Gold. The chest is on the south coast near 52, 94, and its key drops from the pirates on that beach. It’s slower than questing, and a nice excuse to see the sea.</p></div>
+<p><b>Skip:</b> Water Pouch Bounty stopped giving experience in November. Stoley’s Shipment only opens after Stoley’s Debt, which starts with MacKinley in Booty Bay.</p>
+<figure class="pic "><img src="img/tanaris-night.jpg" width="1000" height="382" alt="Tanaris at night with dark hills, a blue moon and a small lit camp beside water towers" loading="lazy"><figcaption>Tanaris at night, with a small camp and water towers. Screenshot: DudeGuy on Wowhead (Forever).</figcaption></figure>
+</div>
+
+<div class="band" id="feralas"><div class="in"><a class="up" href="#top">Sections</a><b class="l">Levels 47 to 48</b><h2>2. Feralas</h2><p>The prettiest part of the trip, and the best quest chains. Your pet can also learn better Bite, Claw and Dash here.</p></div></div>
+<div class="in">
+<figure class="pic "><img src="img/feathermoon.jpg" width="1100" height="457" alt="A night elf village on a wooded shore with a wooden dock in front" loading="lazy"><figcaption>Feathermoon Stronghold, the Alliance base, on an island off the coast. Screenshot: liroybr0 on Wowhead (Forever).</figcaption></figure>
+<p>Fly from Gadgetzan to Thalanaar, then to Feathermoon. You can only fly to places you’ve already visited, so if Feathermoon is new to you, ride west from Thalanaar to the ferry dock at <span class="xy">43, 43</span>. Leave the road around <span class="xy">75, 44</span>, because Camp Mojache is a Horde town with guards.</p>
+<figure class="mapfig" id="map-feralas"><svg class="map" viewBox="0 0 380 294" role="img" aria-label="In-game map of Feralas with the route drawn on it, ten numbered stops"><image href="img/map-feralas.jpg" x="-122.6" y="-20.4" width="612.9" height="408.8" preserveAspectRatio="none"/><line class="case" x1="73.5" y1="156.1" x2="141.0" y2="155.3"/><line class="ferry" x1="73.5" y1="156.1" x2="141.0" y2="155.3"/><polyline class="case" points="152.0,157.0 322.4,224.8 204.1,110.0 124.4,42.9 152.0,157.0"/><polyline class="two" points="152.0,157.0 322.4,224.8 204.1,110.0 124.4,42.9 152.0,157.0"/><polyline class="case" points="62.5,156.1 38.6,195.8 52.1,267.7 155.7,245.3 224.3,218.7 281.3,166.0 337.7,106.3"/><polyline class="route" points="62.5,156.1 38.6,195.8 52.1,267.7 155.7,245.3 224.3,218.7 281.3,166.0 337.7,106.3"/><circle class="case" cx="339.5" cy="159.4" r="12"/><circle class="haz" cx="339.5" cy="159.4" r="12"/><path class="pet" d="M161.8 76.5l11 11l-11 11l-11 -11z"/><text class="pett" x="161.8" y="92.0">B</text><circle class="dot" cx="62.5" cy="156.1" r="12.5"/><text class="num" x="62.5" y="161.1">1</text><circle class="dot" cx="38.6" cy="195.8" r="12.5"/><text class="num" x="38.6" y="200.8">2</text><circle class="dot" cx="52.1" cy="267.7" r="12.5"/><text class="num" x="52.1" y="272.7">3</text><circle class="dot" cx="155.7" cy="245.3" r="12.5"/><text class="num" x="155.7" y="250.3">4</text><circle class="dot" cx="224.3" cy="218.7" r="12.5"/><text class="num" x="224.3" y="223.7">5</text><circle class="dot" cx="281.3" cy="166.0" r="12.5"/><text class="num" x="281.3" y="171.0">6</text><circle class="dot" cx="322.4" cy="224.8" r="12.5"/><text class="num" x="322.4" y="229.8">7</text><circle class="dot" cx="204.1" cy="110.0" r="12.5"/><text class="num" x="204.1" y="115.0">8</text><circle class="dot" cx="124.4" cy="42.9" r="12.5"/><text class="num" x="124.4" y="47.9">9</text><circle class="dot" cx="152.0" cy="157.0" r="12.5"/><text class="num" x="152.0" y="162.0">10</text><text class="hazt" text-anchor="middle" x="327.5" y="186.4">Horde town</text><text class="lab" text-anchor="middle" x="68.5" y="137.1">Feathermoon</text><text class="lab" text-anchor="middle" x="107.3" y="171.3">ferry</text><text class="lab" text-anchor="start" x="142.4" y="47.9">Ravenwind</text><text class="lab" text-anchor="start" x="221.1" y="115.0">Rage Scar Hold</text><text class="lab" text-anchor="start" x="69.1" y="272.7">Lord Shalzaru</text><text class="lab" text-anchor="middle" x="316.4" y="255.8">Writhing Deep</text><text class="lab" text-anchor="middle" x="333.7" y="96.1">Brutes</text></svg><figcaption>Dotted line: first loop, stops 1 to 6, ending at the ogre brutes. Solid line: second loop, stops 7 to 10, starting and ending at the ferry dock. The dashed line is the ferry. B marks the bears that teach Claw 7. Map: Blizzard, from Wowhead’s Forever pages.</figcaption></figure>
+<ol class="stops">
+<li><span class="n">1</span><div><h4>Feathermoon Stronghold <span class="xy">30, 43</span></h4><ul class="q"><li><b>The Ruins of Solarsal</b> <span class="lv">43</span></li><li><b>The Missing Courier</b> <span class="lv">43</span> starts a long chain</li><li><b>The High Wilderness</b> <span class="lv">44</span></li><li><b>The Mark of Quality</b> <span class="lv">46</span></li></ul><p>Set your hearth here.</p></div></li>
+<li><span class="n">2</span><div><h4>Ruins of Solarsal <span class="xy">26, 52</span></h4><p>Touch the gazebo and go back to Shandris. Then collect 10 scales from the naga along the shore for Against the Hatecrest. Hand those in, and Latronicus gives you Against Lord Shalzaru.</p></div></li>
+<li><span class="n">3</span><div><h4>Lord Shalzaru <span class="xy">28, 70</span></h4><ul class="q"><li><b>Against Lord Shalzaru</b> <span class="lv">45</span></li><li><b>Delivering the Relic</b> <span class="lv">45</span></li></ul><p>Swim south to the Isle of Dread. He’s level 47 and his cave is tight, so pull the naga one at a time to the entrance. Each player loots their own relic. Delivering the Relic is handed in back in town.</p></div></li>
+<li><span class="n">4</span><div><h4>Wrecked row boat <span class="xy">45, 65</span></h4><p>Click the boat to finish The Missing Courier and start Boat Wreckage, which ends back in town.</p></div></li>
+<li><span class="n">5</span><div><h4>Feral Scar and the ogre camps <span class="xy">57, 58</span></h4><p>Three jobs close together: 10 yeti hides at 55, 56, then 3 vale screechers at 58, 58, then 8 Gordunni Warlocks and 8 Shamans from 60, 65 south. Use the bramble on each dead screecher for Screecher Spirits.</p></div></li>
+<li><span class="n">6</span><div><h4>Grimtotem ridge <span class="xy">66, 46</span></h4><ul class="q"><li><b>Freedom for All Creatures</b> <span class="lv">47</span></li><li><b>Doling Justice</b> <span class="lv">47</span></li></ul><p>Do Freedom for All Creatures first, because Doling Justice only opens after it. You have 6 minutes to open the cages, and Kindal and 6 sprite darters must live. Then kill 12 Naturalists, 10 Raiders and 6 Shamans. Jer’kai gives you a second Doling Justice, for Darnassus.</p></div></li>
+</ol>
+<p>Before you hearth, kill 8 Gordunni Brutes for The High Wilderness. They live apart from the other ogres, around <span class="xy">75, 25</span> to <span class="xy">76, 34</span>, north of Camp Mojache. In town, hand everything in. The Mark of Quality opens Improved Quality, and Boat Wreckage leads through two short talks to The Woodpaw Gnolls.</p>
+<ol class="stops">
+<li><span class="n">7</span><div><h4>Woodpaw camps and the Writhing Deep <span class="xy">73, 60</span></h4><ul class="q"><li><b>The Woodpaw Gnolls</b> <span class="lv">44</span></li><li><b>The Writhing Deep</b> <span class="lv">46</span></li><li><b>Freed from the Hive</b> <span class="lv">46</span></li><li><b>A Hero’s Welcome</b> <span class="lv">46</span></li></ul><p>Search the backpacks in the gnoll camp at 73, 56, then free Raschal from the pod at 72, 64. His chain ends back in town with A Hero’s Welcome, which pays 6,050 experience.</p></div></li>
+<li><span class="n">8</span><div><h4>Rage Scar Hold <span class="xy">53, 32</span></h4><ul class="q"><li><b>Improved Quality</b> <span class="lv">48</span></li></ul><p>Get 10 Rage Scar hides. Pratt pays you with a handmade leather tunic.</p></div></li>
+<li><span class="n">9</span><div><h4>Ruins of Ravenwind <span class="xy">40, 15</span></h4><ul class="q"><li><b>The Giant Guardian</b> <span class="lv">49</span></li><li><b>Wandering Shay</b> <span class="lv">49</span></li></ul><p>Rockbiter at 42, 22 sends you to Shay at 38, 10. Take the bell from the chest beside her, then walk her back within 15 minutes. Ring it if she wanders off.</p></div></li>
+<li><span class="n">10</span><div><h4>Zorbin’s dock <span class="xy">45, 43</span></h4><ul class="q"><li><b>Zapped Giants</b> <span class="lv">48</span></li><li><b>Fuel for the Zapping</b> <span class="lv">48</span></li></ul><p>Take both quests as you step off the ferry at the start of this loop, and do them last. Use Zorbin’s gadget to shrink each giant around 43, 50 before you fight it, and collect 15 residues. The sea elementals at 45, 66 drop the 10 cores for the second quest.</p></div></li>
+</ol>
+<div class="row"><img src="img/harpy.jpg" width="252" height="252" alt="A blue-winged harpy with her wings spread" loading="lazy"><div><h4>Northspring Windcaller</h4><p>One of the harpies around Ravenwind, stop 9. Pull them one at a time. Picture: RankedBoost.</p></div></div>
+<div class="row"><img src="img/wolf.jpg" width="252" height="252" alt="A grey and white wolf" loading="lazy"><div><h4>Longtooth Runner</h4><p>Worth a tame near 73, 43, beside stop 6. See <a href="#pets">Pets</a>. Picture: RankedBoost.</p></div></div>
+<div class="swap"><h3>For fun: a pet dragonling</h3><p>Freedom for All Creatures opens a chain that ends with a Sprite Darter Hatchling, a tiny pet that follows you around. It adds travel, so do it for the pet and not for the experience.</p></div>
+<p><b>Skip:</b> WANTED: Ohk’zi is an elite, so only go if you have company. The chimaeroks on the Isle of Dread are level 60 to 62 elites. In Search of Knowledge means long flights for little experience.</p>
+<h3>At 48: train, and hand in at Darnassus</h3>
+<p>Fly from Feathermoon to Auberdine and take the boat or the short flight to Rut’theran Village. Handle With Care ends there. Doling Justice ends with Tyrande in Darnassus, for 5,250 experience. While you’re in the city, train the new ranks of Summon Hawk and Aspect of the Hawk.</p>
+<figure class="pic "><img src="img/feralas-ruins.jpg" width="1100" height="457" alt="A green forest path past elven pillars and a stone tower" loading="lazy"><figcaption>Elven ruins in the Feralas jungle. Screenshot: liroybr0 on Wowhead (Forever).</figcaption></figure>
+</div>
+
+<div class="band" id="maraudon"><div class="in"><a class="up" href="#top">Sections</a><b class="l">Level 48 and up, with a group</b><h2>3. Maraudon</h2><p>One full run finishes six quests from this map and earns a bow that lasts past 50.</p></div></div>
+<div class="in">
+<figure class="pic "><img src="img/desolace.jpg" width="1000" height="415" alt="Centaurs walking past broken stone arches in a pale desert canyon" loading="lazy"><figcaption>Desolace, the zone around Maraudon. Screenshot: a player on Wowhead (Forever).</figcaption></figure>
+<p>Auberdine and Feathermoon both have a direct flight to Nijel’s Point. Pick up the quests on the ride south, and meet your group at the entrance.</p>
+<figure class="mapfig" id="map-desolace"><svg class="map" viewBox="0 0 380 384" role="img" aria-label="In-game map of Desolace with four numbered stops on the way to Maraudon"><image href="img/map-desolace.jpg" x="-104.2" y="-4.1" width="612.9" height="408.8" preserveAspectRatio="none"/><polyline class="case" points="300.3,35.6 277.0,157.8 171.0,348.3 74.8,251.4"/><polyline class="route" points="300.3,35.6 277.0,157.8 171.0,348.3 74.8,251.4"/><circle class="case" cx="33.7" cy="288.2" r="13"/><circle class="haz" cx="33.7" cy="288.2" r="13"/><circle class="dot" cx="300.3" cy="35.6" r="12.5"/><text class="num" x="300.3" y="40.6">1</text><circle class="dot" cx="277.0" cy="157.8" r="12.5"/><text class="num" x="277.0" y="162.8">2</text><circle class="dot" cx="171.0" cy="348.3" r="12.5"/><text class="num" x="171.0" y="353.3">3</text><circle class="dot" cx="74.8" cy="251.4" r="12.5"/><text class="num" x="74.8" y="256.4">4</text><text class="hazt" text-anchor="start" x="9.700000000000003" y="319.2">Horde town</text><text class="lab" text-anchor="middle" x="300.3" y="66.6">Nijel’s Point</text><text class="lab" text-anchor="start" x="294.0" y="162.8">Willow</text><text class="lab" text-anchor="start" x="188.0" y="353.3">Centaur Pariah</text><text class="lab" text-anchor="middle" x="74.8" y="232.4">Maraudon</text></svg><figcaption>From the Alliance flight point to the dungeon. Lines show the order, so ride around the hills. Map: Blizzard, from Wowhead’s Forever pages.</figcaption></figure>
+<ol class="stops">
+<li><span class="n">1</span><div><h4>Nijel’s Point <span class="xy">66, 10</span></h4><ul class="q"><li><b>Corruption of Earth and Seed</b> <span class="lv">51</span> from Keeper Marandis</li><li><b>Vyletongue Corruption</b> <span class="lv">47</span> from Talendria</li></ul><p>Pick <b>Verdant Keeper’s Aim</b>, the bow, when you hand in Corruption of Earth and Seed. You can take that quest from level 45. Talendria gives you an empty vial for her quest. Fill it at the orange crystal pool in the outer caves.</p></div></li>
+<li><span class="n">2</span><div><h4>Willow <span class="xy">62, 40</span></h4><ul class="q"><li><b>Twisted Evils</b> <span class="lv">47</span></li></ul><p>Southeast of Thunder Axe Fortress.</p></div></li>
+<li><span class="n">3</span><div><h4>Centaur Pariah <span class="xy">45, 86</span></h4><ul class="q"><li><b>The Pariah’s Instructions</b> <span class="lv">48</span></li></ul><p>Patrols the road south of Mannoroc Coven, between 50, 87 and 43, 85.</p></div></li>
+<li><span class="n">4</span><div><h4>Maraudon <span class="xy">29, 62</span></h4><ul class="q"><li><b>Legends of Maraudon</b> <span class="lv">49</span> from Cavindra</li><li><b>The Scepter of Celebras</b> <span class="lv">49</span> inside, after Legends</li></ul><p>The cave is in the hills north of Shadowprey Village, which is a Horde town. Cavindra stands in the outer caves at 32, 64. Afterwards, hand in on the way back north, then fly from Nijel’s Point to Theramore and on to Gadgetzan.</p></div></li>
+</ol>
+<p><b>Two extras end elsewhere:</b> Shadowshard Fragments <span class="lv">42</span> starts and ends with Archmage Tervosh in Theramore. Seed of Life <span class="lv">51</span>, from the spirit who appears after the last boss, ends in Moonglade, so keep it for later.</p>
+<div class="row"><img src="img/theradras.jpg" width="252" height="252" alt="A huge stone and crystal giantess" loading="lazy"><div><h4>Princess Theradras</h4><p>The last boss, and the one the bow quest needs. Make sure the group plans a full run. Picture: Icy Veins.</p></div></div>
+<p><b>No group?</b> Go on to Tanaris and ask again later. Azshara, further down, is a good solo fill-in.</p>
+</div>
+
+<div class="band" id="zulfarrak"><div class="in"><a class="up" href="#top">Sections</a><b class="l">Levels 48 to 50</b><h2>4. Tanaris again, and Zul’Farrak</h2><p>The south of the desert is now your level. One big loop on foot, then the troll city.</p></div></div>
+<div class="in">
+<figure class="mapfig" id="map-tanaris-2"><svg class="map" viewBox="0 0 380 351" role="img" aria-label="In-game map of Tanaris with the second visit drawn on it, eight numbered stops"><image href="img/map-tanaris.jpg" x="-175.4" y="-58.5" width="730.8" height="487.4" preserveAspectRatio="none"/><polyline class="case" points="197.3,84.3 209.7,165.2 164.4,254.4 121.3,209.6 68.0,157.9 40.9,258.3 57.0,303.1 312.8,63.4 197.3,84.3 107.4,39.5"/><polyline class="route" points="197.3,84.3 209.7,165.2 164.4,254.4 121.3,209.6 68.0,157.9 40.9,258.3 57.0,303.1 312.8,63.4 197.3,84.3 107.4,39.5"/><circle class="case" cx="97.9" cy="324.6" r="13"/><circle class="haz" cx="97.9" cy="324.6" r="13"/><circle class="dot" cx="197.3" cy="84.3" r="12.5"/><text class="num" x="197.3" y="89.3">1</text><circle class="dot" cx="209.7" cy="165.2" r="12.5"/><text class="num" x="209.7" y="170.2">2</text><circle class="dot" cx="164.4" cy="254.4" r="12.5"/><text class="num" x="164.4" y="259.4">3</text><circle class="dot" cx="121.3" cy="209.6" r="12.5"/><text class="num" x="121.3" y="214.6">4</text><circle class="dot" cx="68.0" cy="157.9" r="12.5"/><text class="num" x="68.0" y="162.9">5</text><circle class="dot" cx="40.9" cy="258.3" r="12.5"/><text class="num" x="40.9" y="263.3">6</text><circle class="dot" cx="57.0" cy="303.1" r="12.5"/><text class="num" x="57.0" y="308.1">7</text><circle class="dot" cx="107.4" cy="39.5" r="12.5"/><text class="num" x="107.4" y="44.5">8</text><text class="hazt" text-anchor="start" x="115.9" y="330.6">Elite giants</text><text class="lab" text-anchor="end" x="181.3" y="102.3">Gadgetzan</text><text class="lab" text-anchor="end" x="370.8" y="49.4">Steamwheedle Port</text><text class="lab" text-anchor="start" x="123.4" y="33.5">Zul’Farrak</text><text class="lab" text-anchor="end" x="105.3" y="217.6">Ogres</text><text class="lab" text-anchor="start" x="85.0" y="162.9">Noxious Lair</text><text class="lab" text-anchor="start" x="226.7" y="170.2">Marvon</text></svg><figcaption>The long line from 7 is the walk to Steamwheedle Port with Tooga. Map: Blizzard, from Wowhead’s Forever pages.</figcaption></figure>
+<ol class="stops">
+<li><span class="n">1</span><div><h4>Gadgetzan <span class="xy">51, 29</span></h4><ul class="q"><li><b>The Dunemaul Compound</b> <span class="lv">49</span></li><li><b>Thistleshrub Valley</b> <span class="lv">50</span></li><li><b>Noxious Lair Investigation</b> <span class="lv">47</span></li></ul><p>Start posting for a Zul’Farrak group now and quest while you wait.</p></div></li>
+<li><span class="n">2</span><div><h4>Marvon Rivetseeker <span class="xy">53, 46</span></h4><ul class="q"><li><b>Gahz’ridian</b> <span class="lv">48</span></li></ul><p>He’s at the broken pillar on your way south.</p></div></li>
+<li><span class="n">3</span><div><h4>Southern ruins <span class="xy">47, 64</span></h4><p>Pick 30 ornaments out of the sand for Marvon.</p></div></li>
+<li><span class="n">4</span><div><h4>Dunemaul ogres <span class="xy">41, 55</span></h4><p>Kill 10 Brutes, 10 Enforcers and Gor’marok at 41, 58. Find the lost bracelet for Dunemaul Dues. The ogres and their casters stand close together, so pull singles.</p></div></li>
+<li><span class="n">5</span><div><h4>Noxious Lair <span class="xy">33, 44</span></h4><p>Loot 5 insect parts from the Centipaar.</p></div></li>
+<li><span class="n">6</span><div><h4>Thistleshrub Valley <span class="xy">30, 66</span></h4><p>Kill 8 Gnarled Thistleshrubs and 8 Rootshapers.</p></div></li>
+<li><span class="n">7</span><div><h4>Tooga the turtle <span class="xy">32, 74</span></h4><ul class="q"><li><b>Tooga’s Quest</b> <span class="lv">50</span></li></ul><p>Walk him home to Torta at Steamwheedle Port, 67, 26, within 30 minutes. It’s worth 5,900 experience. You pass Marvon on the way, so give him the 30 ornaments. At the port, hand in Screecher Spirits, which opens The Prophecy of Mosh’aru, and Dunemaul Dues.</p></div></li>
+<li><span class="n">8</span><div><h4>Zul’Farrak <span class="xy">39, 20</span></h4><p>Hand in at Gadgetzan, meet your group and go in. Elite trolls wait outside the gate, so don’t ride up alone.</p></div></li>
+</ol>
+<div class="swap"><h3>For fun: Noggenfogger Elixir</h3><p>The Thirsty Goblin in Gadgetzan leads to five Noggenfogger Elixirs, famous for their silly side effects. First you need a Laden Dew Gland. The Dew Collectors at stop 6 drop it about once in ten kills.</p></div>
+
+<h3>Zul’Farrak</h3>
+<figure class="pic "><img src="img/zulfarrak.jpg" width="1100" height="614" alt="A sandstone troll city seen from above, with walled streets and a pyramid" loading="lazy"><figcaption>Zul’Farrak from above, with the pyramid at the back. Picture: Blizzard, via Gfinity. It may be older than Forever.</figcaption></figure>
+<p>Wowhead suggests levels 44 to 54. Run it once with these quests in your log. The experience shown is what ConquestCapped lists, double the Classic amount. Wowhead’s quest lists still show half, so treat it as the best case.</p>
+<ul class="q">
+<li><b>Divino-matic Rod</b> <span class="lv">47</span> from Chief Engineer Bilgewhizzle, 12,600 experience</li>
+<li><b>The Prophecy of Mosh’aru</b> <span class="lv">47</span> from Yeh’kinya at the port, after Screecher Spirits, 10,500</li>
+<li><b>Scarab Shells</b> <span class="lv">45</span> from Tran’rek in Gadgetzan, 7,800</li>
+<li><b>Troll Temper</b> <span class="lv">45</span> from Trenton Lighthammer in Gadgetzan, 7,800</li>
+<li><b>Tiara of the Deep</b> <span class="lv">46</span> from Tabetha in Dustwallow Marsh, 12,100, if you pass through</li>
+<li><b>Gahz’rilla</b> <span class="lv">50</span> from Wizzle Brassbolts in the Shimmering Flats in Thousand Needles, 14,200. Someone in the group needs the Mallet of Zul’Farrak.</li>
+</ul>
+<div class="row"><img src="img/bly.jpg" width="252" height="252" alt="A red-haired mercenary in plate armour" loading="lazy"><div><h4>Sergeant Bly</h4><p>Can drop Arch of the Covenant, a good bow. He turns on you after the stairs fight, so only talk to him when everyone is ready.</p></div></div>
+<div class="row"><img src="img/ukorz.jpg" width="252" height="252" alt="Two hunched trolls with red and orange hair" loading="lazy"><div><h4>Ukorz and Ruuzlu</h4><p>The troll chief and his guard, near the end of the run.</p></div></div>
+<div class="row"><img src="img/gahzrilla.jpg" width="252" height="252" alt="A green and white three-headed hydra" loading="lazy"><div><h4>Gahz’rilla</h4><p>The pool boss. It only comes if someone brought the mallet.</p></div></div>
+<p class="fine">Boss pictures: Icy Veins.</p>
+
+<h3>Still short of 50?</h3>
+<div class="row"><img src="img/azshara.jpg" width="1000" height="467" alt="Azshara at dusk with ivy-covered pillars in the water" loading="lazy"><div><h4>Azshara, 47 and up</h4><p>Six quests near Talrendis Point (12, 78), worth 25,800 experience. Four are new in Forever. Easy to do alone, and still on Kalimdor.</p></div></div>
+<div class="row"><img src="img/searing-gorge.jpg" width="1000" height="494" alt="A barren volcanic plain with mining towers and a pool of lava" loading="lazy"><div><h4>Searing Gorge, 48 and up</h4><p>About 20 quests from level 45 to 50, close together. Start at Thorium Point, where the flight point is at 38, 31. Best if you’re already in the Eastern Kingdoms.</p></div></div>
+<div class="row"><img src="img/hinterlands.jpg" width="1000" height="563" alt="Stone stairs climbing to a troll city among pine trees" loading="lazy"><div><h4>The Hinterlands, 45 to 50</h4><p>Green and calm if the desert wears you out. Start at Aerie Peak. The troll city there, Jintha’Alor, is for groups.</p></div></div>
+<p class="fine">Screenshots: players on Wowhead (Forever).</p>
+</div>
+
+<div class="band" id="hunter"><div class="in"><a class="up" href="#top">Sections</a><h2>Playing your hunter</h2><p>Stay in Beast Mastery. Your pet holds the enemy and you almost never stop to rest.</p></div></div>
+<div class="in">
+<h3>Talents</h3>
+<ul class="pl"><li><b>By 45:</b> Bestial Wrath at 40, then 5 points in Lethal Attacks for 5% more critical hits.</li>
+<li><b>46 to 50:</b> 5 points in Careful Aim. It turns your Intellect into attack power, so gear with Agility, Stamina and some Intellect gets better.</li></ul>
+<h3>A normal fight</h3>
+<ol class="pl"><li>Put up Hunter’s Mark, send the pet, and give it a hit or two.</li>
+<li>Cast Summon Hawk early. Two hawks is the limit.</li>
+<li>Use Aimed Shot when you can stand still, and Serpent Sting on anything tough.</li>
+<li>Use Arcane Shot while moving, or when the enemy will die too soon for a hawk. It shares a 6-second cooldown with Summon Hawk.</li>
+<li>Stop casting when the enemy is nearly dead. Auto Shot and the pet finish it for free.</li>
+<li>Send the pet to the next enemy while you loot.</li></ol>
+<p>Use Bestial Wrath whenever it’s ready. If a fight goes wrong, use Intimidation or Concussive Shot and put a Freezing Trap on the second enemy. All traps share one 30-second cooldown.</p>
+<p>Guides written before December 4 oversell your instant shots. That day’s hotfix cut Arcane Shot by about 30% and Summon Hawk by about 25%.</p>
+<h3>Bows and guns</h3>
+<p>Damage per second of the weapon is what matters most. In order:</p>
+<div class="bar "><span>Massive Longbow, city vendors, level 42</span><i><u style="width:80.3%"></u></i><em>22.0</em></div>
+<div class="bar "><span>Arch of the Covenant, Zul’Farrak, level 42</span><i><u style="width:89.8%"></u></i><em>24.6</em></div>
+<div class="bar "><span>Guttbuster, a gun, auction house, level 45</span><i><u style="width:95.3%"></u></i><em>26.1</em></div>
+<div class="bar top"><span>Verdant Keeper’s Aim, Maraudon quest, level 45</span><i><u style="width:99.6%"></u></i><em>27.3</em></div>
+<div class="bar "><span>Megashot Rifle, a gun, Maraudon boss drop, level 48</span><i><u style="width:100.0%"></u></i><em>27.4</em></div>
+<p class="fine">City vendors hold few Massive Longbows at a time. No vendor sells better arrows than Jagged before 50. Gun users can buy Mithril Gyro-Shots from engineers.</p>
+</div>
+
+<div class="band" id="pets"><div class="in"><a class="up" href="#top">Sections</a><h2>Pets</h2><p>Keep the pet you like. A cat kills fastest. A bear is safer, and its Swipe hits several enemies at once.</p></div></div>
+<div class="in">
+<p style="margin-top:18px">What makes an old pet strong again is new ability ranks. You learn those by taming a wild beast that knows them:</p>
+<ol class="pl"><li>Leave your own pet at a stable.</li><li>Tame the teacher. It can’t be a higher level than you.</li><li>Fight easy enemies with it until the chat says you learned the rank.</li><li>Let it go, get your pet back, and teach it with Beast Training.</li></ol>
+<div class="row"><img src="img/scorpid.jpg" width="252" height="252" alt="A purple scorpion with its tail raised" loading="lazy"><div><h4>Scorpid Hunter <span class="xy">55, 30</span></h4><p>Level 40 to 41, just outside Gadgetzan. Teaches <b>Claw 6</b>.</p></div></div>
+<div class="row"><img src="img/wolf.jpg" width="252" height="252" alt="A grey and white wolf" loading="lazy"><div><h4>Longtooth Runner <span class="xy">73, 43</span></h4><p>Level 40 to 41, Feralas. Teaches <b>Bite 6</b> and <b>Dash 2</b> together. It lives right beside Camp Mojache, so stay off the road.</p></div></div>
+<div class="row"><img src="img/bear.jpg" width="252" height="252" alt="A shaggy brown bear showing its teeth" loading="lazy"><div><h4>Ironfur Patriarch <span class="xy">46, 26</span></h4><p>Level 48 to 49, north Feralas. Teaches <b>Claw 7</b> once your pet is 48. You pass it between stops 8 and 9.</p></div></div>
+<div class="row"><img src="img/snapjaw.jpg" width="252" height="252" alt="An orange-skinned turtle with a dark spiked shell" loading="lazy"><div><h4>Saltwater Snapjaw <span class="xy">78, 65</span></h4><p>Level 49 to 50, on the Hinterlands coast. Teaches <b>Bite 7</b> once your pet is 48.</p></div></div>
+<p class="fine">Pet pictures: RankedBoost.</p>
+<figure class="pic "><img src="img/broken-tooth.jpg" width="560" height="460" alt="An orange lion with long fangs crouching" loading="lazy"><figcaption>Broken Tooth, a rare level 37 cat in the Badlands and one of the quickest attackers, with one hit a second. Fun to hunt, but waiting hours for it costs more time than the cat saves. Picture: ConquestCapped.</figcaption></figure>
+<p>Keep your pet happy: it deals 125% damage then, and 75% when unhappy. Cats and wolves eat meat.</p>
+</div>
+
+<div class="band" id="dangers"><div class="in"><a class="up" href="#top">Sections</a><h2>Dangers</h2><p>Enemies outdoors have hit 20% harder since December 1, so older advice about pulling three at once is risky.</p></div></div>
+<div class="in">
+<ul class="pl" style="margin-top:18px">
+<li><b>Elite giants, Tanaris:</b> Dune Smashers walk around 37, 78, very close to where Tooga stands.</li>
+<li><b>Elite trolls, Tanaris:</b> around 39 to 42, 20 to 23, outside Zul’Farrak.</li>
+<li><b>Elite giants, Feralas:</b> in the northwest hills near 39, 22, on the way to Ravenwind.</li>
+<li><b>Horde guards:</b> Camp Mojache at 75, 44 in Feralas.</li>
+<li><b>High-level helpers:</b> if anyone in your dungeon group is more than 12 levels above the enemies, nobody gets kill experience.</li>
+</ul>
+<h3>On a PvP ruleset</h3>
+<p>Tanaris and Feralas are both contested, so Horde players can attack you anywhere outside the neutral towns. Be most careful at Lost Rigger Cove, the Zul’Farrak gate and the wolves by Camp Mojache. Fight with your back to a wall, keep a trap ready, and don’t start an escort while someone is hunting you.</p>
+</div>
+
+<section id="xp"><div class="in">
+<h2>Where the experience comes from</h2>
+<p style="margin-top:10px">You need 646,100 experience from 45 to 50. The quests on this route add up to about 235,000, or 186,000 if dungeon quests pay the lower amounts Wowhead lists. Kills along the way, rested time and the fill-in zones cover the rest, so don’t worry if you’re a level behind the plan.</p>
+<div class="bar "><span>Feralas</span><i><u style="width:100.0%"></u></i><em>75,000</em></div>
+<div class="bar "><span>Maraudon, six quests, best case</span><i><u style="width:81.1%"></u></i><em>61,000</em></div>
+<div class="bar "><span>Tanaris, both visits</span><i><u style="width:80.9%"></u></i><em>61,000</em></div>
+<div class="bar "><span>Zul’Farrak, four quests, best case</span><i><u style="width:51.6%"></u></i><em>39,000</em></div>
+<p>MetaBot tracks 1,568 Forever characters, and the middle one took 31 hours of play for these five levels.</p>
+<h3>When you reach 50</h3>
+<p>Visit any hunter trainer for The Hunter’s Charm. It starts a class quest that goes through Azshara and ends in the Sunken Temple. In Forever you get all three rewards, not a pick of one. Un’Goro Crater, just west of Tanaris, is the next zone.</p>
+
+<h3>What couldn’t be confirmed</h3>
+<ul class="pl fine"><li>This route comes from published guides and game databases. Nobody has played it through start to finish.</li>
+<li>Dungeon quest experience: ConquestCapped and two other sites list twice the Classic amounts, and Wowhead lists the Classic amounts.</li>
+<li>The 13% speed on quivers and the Cuergo’s Gold details come from Classic records. Nobody has confirmed them for Forever.</li>
+<li>The order of the Feralas stops, and some of their exact spots, rest mostly on one guide, WoW-Pro.</li>
+<li>Forever gets hotfixes most weeks. If a quest looks different in your log, trust the game.</li></ul>
+
+<h3>Sources</h3>
+<ul class="pl fine">
+<li>WoW-Pro, Forever Alliance guides: <a href="https://www.wow-pro.com/tanaris-leveling-guide-alliance-wow-forever/">Tanaris</a>, <a href="https://www.wow-pro.com/feralas-leveling-guide-alliance-wow-forever/">Feralas</a>, <a href="https://www.wow-pro.com/the-hinterlands-leveling-guide-alliance-wow-forever/">Hinterlands</a>, <a href="https://www.wow-pro.com/searing-gorge-leveling-guide-alliance-wow-forever/">Searing Gorge</a>, <a href="https://www.wow-pro.com/azshara-leveling-guide-alliance-wow-forever/">Azshara</a></li>
+<li>Hardcore Helper, quest lists with experience: <a href="https://www.hardcorehelper.com/forever/guides/wow-forever-leveling-guide-40-45">40 to 45</a>, <a href="https://www.hardcorehelper.com/forever/guides/wow-forever-leveling-guide-45-50">45 to 50</a></li>
+<li>The Forever Guides: <a href="https://theforeverguides.com/zones/tanaris/">Tanaris</a>, <a href="https://theforeverguides.com/zones/feralas/">Feralas</a>, <a href="https://theforeverguides.com/classes/hunter/ammo/">hunter ammo</a></li>
+<li>GAMES.GG: <a href="https://games.gg/world-of-warcraft/guides/wow-forever-feralas-leveling-guide/">Feralas</a></li>
+<li>ConquestCapped: <a href="https://conquestcapped.com/guides/wow-forever/wow-forever-hunter-leveling/">hunter leveling</a>, <a href="https://conquestcapped.com/guides/wow-forever/hunter-pet-abilities/">pet abilities</a>, <a href="https://conquestcapped.com/guides/wow-forever/wow-forever-zulfarrak-guide/">Zul’Farrak</a>, <a href="https://conquestcapped.com/guides/wow-forever/wow-forever-maraudon-guide/">Maraudon</a></li>
+<li>Wowhead Forever: <a href="https://www.wowhead.com/forever/guide/classes/hunter/beast-mastery/dps-leveling-tips">Beast Mastery leveling</a>, <a href="https://www.wowhead.com/forever/guide/classes/hunter/best-pets-and-pet-management-guide">pets</a>, <a href="https://www.wowhead.com/forever/item=17753/verdant-keepers-aim">Verdant Keeper’s Aim</a></li>
+<li>Icy Veins: <a href="https://www.icy-veins.com/wow-forever/beast-mastery-hunter-leveling">Beast Mastery leveling</a>, <a href="https://www.icy-veins.com/wow-forever/news/big-hp-buffs-for-everyone-enemy-damage-increased-class-fixes-wow-forever-hotfixes-december-1st/">December 1 hotfixes</a></li>
+<li>Blizzard: <a href="https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-9-2026">Forever hotfix list</a></li>
+<li>Quest and travel checks: <a href="https://wowforever.wclbox.com/en/renwu/tanaris">WCLBox Tanaris</a>, <a href="https://wowforever.wclbox.com/en/renwu/feralas">WCLBox Feralas</a>, <a href="https://metabot.gg/en/wow-forever/flight-paths">MetaBot flight paths</a>, <a href="https://www.wowhead.com/forever/guide/maraudon-dungeon-overview-location-rewards">Wowhead Maraudon</a>, <a href="https://www.wowhead.com/forever/guide/zulfarrak-dungeon-overview-location-rewards">Wowhead Zul’Farrak</a>, <a href="https://frostyboost.com/blog/guides/wow-forever-maraudon-quests">FrostyBoost Maraudon</a></li>
+<li>Also: <a href="https://mobalytics.gg/wow-forever/classes/hunter-leveling-guide">Mobalytics hunter talents</a>, <a href="https://metabot.gg/en/wow-forever/xp-table">MetaBot experience table</a>, <a href="https://metabot.gg/en/wow-forever/leveling/alliance">MetaBot leveling times</a>, <a href="https://warcraftmaps.com/hunter-pets/abilities">Warcraft Maps pet abilities</a>, <a href="https://wowcalc.net/en/forever/map/kalimdor/desolace">WoWCalc</a> and <a href="https://www.zockify.com/forever/dungeons/maraudon/">Zockify</a> for places in Desolace, <a href="https://www.method.gg/wow-forever/all-travel-routes-in-wow-forever-boats-zeppelins">Method travel routes</a></li>
+</ul>
+<h3>Picture credits</h3>
+<p class="fine">World of Warcraft art and images belong to Blizzard Entertainment. Player screenshots come from Wowhead’s Forever pages for <a href="https://www.wowhead.com/forever/zone=440/tanaris">Tanaris</a> (DudeGuy, Wren), <a href="https://www.wowhead.com/forever/zone=357/feralas">Feralas</a> (liroybr0), <a href="https://www.wowhead.com/forever/zone=405/desolace">Desolace</a>, <a href="https://www.wowhead.com/forever/zone=16/azshara">Azshara</a>, <a href="https://www.wowhead.com/forever/zone=51/searing-gorge">Searing Gorge</a> and <a href="https://www.wowhead.com/forever/zone=47/the-hinterlands">The Hinterlands</a>. Others: <a href="https://news.blizzard.com/en-us/article/24304071">Blizzard news</a>, <a href="https://www.icy-veins.com/wow-forever/zulfarrak-guide">Icy Veins</a>, <a href="https://rankedboost.com/world-of-warcraft/forever/hunter-pets/wolf/">RankedBoost</a>, <a href="https://conquestcapped.com/guides/wow-forever/wow-forever-broken-tooth/">ConquestCapped</a>, <a href="https://dotesports.com/wow/news/how-to-get-to-gadgetzan-in-wow-classic-and-wow-season-of-discovery">Dot Esports</a>, <a href="https://www.gfinityesports.com/article/world-of-warcraft-forever-all-zulfarrak-quests-requirements-rewards">Gfinity</a>. The zone maps are Blizzard’s, from Wowhead’s Forever pages for Tanaris, Feralas and Desolace, with the route drawn on top. This is a fan guide, not made or endorsed by Blizzard.</p>
+</div></section></main>
+</body></html>
